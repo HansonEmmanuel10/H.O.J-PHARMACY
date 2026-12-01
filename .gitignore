@@ -5,3 +5,4 @@ __pycache__/
 instance/*.db
 .venv/
 venv/
+*.sqlite3

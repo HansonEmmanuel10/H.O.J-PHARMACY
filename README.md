@@ -1,6 +1,8 @@
 # JPMS — Expiry & Stock Shortage Module
 
-This module belongs in the shared J.O.W.E.H Pharmacy Management System Flask application. It uses the existing SQLite database and shared `medicines` / `stock_batches` tables.
+This is the shared J.O.W.E.H Pharmacy Management System Flask application.
+It uses one SQLite database and the shared `medicines`, `stock_batches`, `users`,
+and `sales` tables.
 
 ## Setup
 
@@ -13,7 +15,7 @@ copy .env.example .env
 python app.py
 ```
 
-Open `http://127.0.0.1:5000/` and `/expiry`.
+Open `http://127.0.0.1:5000/`, `/dashboard/`, and `/expiry`.
 
 ## Database contract
 
@@ -21,6 +23,9 @@ The module expects:
 
 - `medicines(id, name, category, minimum_stock)`
 - `stock_batches(id, medicine_id, batch_number, quantity, expiry_date)`
+- `users(id, username, password_hash, role)`
+- `sales(id, sold_at, total_amount)`
+- `sale_items(id, sale_id, medicine_id, quantity, unit_price)`
 - `expiry_date` stored as ISO `YYYY-MM-DD`
 - `quantity` is an integer available in that batch
 
