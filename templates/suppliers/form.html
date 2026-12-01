@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Supplier{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">{{ 'Edit' if supplier else 'Add' }} Supplier</h1>
+{% set supplier_name = supplier.name if supplier else '' %}{% set contact = supplier.contact_person if supplier else '' %}{% set phone = supplier.phone if supplier else '' %}{% set email = supplier.email if supplier else '' %}{% set address = supplier.address if supplier else '' %}
+<form method="post" class="card card-body"><div class="mb-3"><label class="form-label">Supplier name</label><input class="form-control" name="name" maxlength="120" required value="{{ supplier_name }}"></div><div class="row"><div class="col-md-6 mb-3"><label class="form-label">Contact person</label><input class="form-control" name="contact_person" maxlength="120" required value="{{ contact }}"></div><div class="col-md-6 mb-3"><label class="form-label">Phone</label><input class="form-control" name="phone" maxlength="30" required value="{{ phone }}"></div></div><div class="mb-3"><label class="form-label">Email</label><input type="email" class="form-control" name="email" maxlength="254" required value="{{ email }}"></div><div class="mb-3"><label class="form-label">Address</label><textarea class="form-control" name="address" maxlength="255" required>{{ address }}</textarea></div><button class="btn btn-primary">Save Supplier</button> <a class="btn btn-secondary" href="{{ url_for('suppliers.supplier_list') }}">Cancel</a></form>
+{% endblock %}

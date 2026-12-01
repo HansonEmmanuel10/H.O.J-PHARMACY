@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 
 from models import init_db, get_inventory_alerts
 from routes.expiry import expiry_bp
+from routes.suppliers import suppliers_bp
 
 load_dotenv()
 
@@ -20,6 +21,7 @@ def create_app(test_config=None):
 
     init_db(app)
     app.register_blueprint(expiry_bp)
+    app.register_blueprint(suppliers_bp)
 
     @app.route("/")
     def dashboard():

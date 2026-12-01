@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Stock History{% endblock %}
+{% block content %}
+<h1 class="h3">Stock Receipt History</h1><div class="table-responsive mb-5"><table class="table table-striped"><thead><tr><th>Receipt</th><th>Supplier</th><th>Medicine</th><th>Batch</th><th>Quantity</th><th>Cost</th><th>Expiry</th><th>Received</th></tr></thead><tbody>{% for r in receipts %}<tr><td>#{{ r.id }}</td><td>{{ r.supplier_name }}</td><td>{{ r.medicine_name }}</td><td>{{ r.batch_number }}</td><td>{{ r.quantity_received }}</td><td>{{ r.purchase_cost }}</td><td>{{ r.expiry_date }}</td><td>{{ r.date_received }}</td></tr>{% else %}<tr><td colspan="8" class="text-center">No stock receipts.</td></tr>{% endfor %}</tbody></table></div>
+<h2 class="h4">Stock Adjustments</h2><div class="table-responsive"><table class="table table-striped"><thead><tr><th>Adjustment</th><th>Medicine</th><th>Batch</th><th>Change</th><th>Reason</th><th>Date</th></tr></thead><tbody>{% for a in adjustments %}<tr><td>#{{ a.id }}</td><td>{{ a.medicine_name }}</td><td>{{ a.batch_number }}</td><td>{{ a.quantity_change }}</td><td>{{ a.reason }}</td><td>{{ a.created_at }}</td></tr>{% else %}<tr><td colspan="6" class="text-center">No stock adjustments.</td></tr>{% endfor %}</tbody></table></div>
+{% endblock %}

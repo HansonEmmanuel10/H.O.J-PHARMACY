@@ -37,6 +37,44 @@ def init_db(app):
             FOREIGN KEY (medicine_id) REFERENCES medicines(id)
                 ON DELETE CASCADE
         );
+
+        CREATE TABLE IF NOT EXISTS suppliers (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL UNIQUE,
+            contact_person TEXT NOT NULL,
+            phone TEXT NOT NULL,
+            email TEXT NOT NULL,
+            address TEXT NOT NULL,
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        );
+
+        CREATE TABLE IF NOT EXISTS stock_receipts (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            supplier_id INTEGER NOT NULL,
+            medicine_id INTEGER NOT NULL,
+            batch_id INTEGER NOT NULL,
+            batch_number TEXT NOT NULL,
+            quantity_received INTEGER NOT NULL CHECK (quantity_received > 0),
+            expiry_date TEXT NOT NULL,
+            purchase_cost TEXT NOT NULL,
+            date_received TEXT NOT NULL,
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (supplier_id) REFERENCES suppliers(id),
+            FOREIGN KEY (medicine_id) REFERENCES medicines(id),
+            FOREIGN KEY (batch_id) REFERENCES stock_batches(id)
+        );
+
+        CREATE TABLE IF NOT EXISTS stock_adjustments (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            medicine_id INTEGER NOT NULL,
+            batch_id INTEGER NOT NULL,
+            quantity_change INTEGER NOT NULL CHECK (quantity_change != 0),
+            reason TEXT NOT NULL,
+            created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (medicine_id) REFERENCES medicines(id),
+            FOREIGN KEY (batch_id) REFERENCES stock_batches(id)
+        );
     """)
     db.commit()
     db.close()
