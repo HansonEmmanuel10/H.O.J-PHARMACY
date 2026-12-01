@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}JPMS Dashboard{% endblock %}
+{% block content %}
+<div class="p-4 rounded-4 border bg-white shadow-sm">
+  <h1 class="h3">J.O.W.E.H Pharmacy Management System</h1>
+  <p class="text-muted mb-3">Shared pharmacy operations dashboard.</p>
+  <a class="btn btn-primary" href="{{ url_for('inventory.list_inventory') }}">Open Medicine Inventory</a>
+</div>
+{% endblock %}

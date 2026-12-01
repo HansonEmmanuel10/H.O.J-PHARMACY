@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if medicine else 'Add' }} Medicine{% endblock %}
+{% block content %}
+<div class="card p-4">
+  <h1 class="h3">{{ 'Edit Medicine' if medicine else 'Add Medicine' }}</h1>
+  <form method="post">
+    <div class="row g-3">
+      <div class="col-md-4">
+        <label class="form-label" for="code">Medicine Code *</label>
+        <input class="form-control" id="code" name="code" maxlength="50" required value="{{ medicine.code if medicine else '' }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="name">Medicine Name *</label>
+        <input class="form-control" id="name" name="name" maxlength="120" required value="{{ medicine.name if medicine else '' }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="category">Category *</label>
+        <input class="form-control" id="category" name="category" maxlength="80" required value="{{ medicine.category if medicine else '' }}">
+      </div>
+      <div class="col-md-4">
+        <label class="form-label" for="minimum_stock_threshold">Minimum Stock Threshold *</label>
+        <input class="form-control" id="minimum_stock_threshold" name="minimum_stock_threshold" type="number" min="0" step="1" required value="{{ medicine.minimum_stock_threshold if medicine else 0 }}">
+      </div>
+      <div class="col-md-8">
+        <label class="form-label" for="description">Description</label>
+        <textarea class="form-control" id="description" name="description" rows="3">{{ medicine.description if medicine else '' }}</textarea>
+      </div>
+    </div>
+    <div class="mt-4">
+      <button class="btn btn-primary" type="submit">Save Medicine</button>
+      <a class="btn btn-outline-secondary" href="{{ url_for('inventory.list_inventory') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

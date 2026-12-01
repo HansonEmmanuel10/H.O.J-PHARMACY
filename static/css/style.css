@@ -1,0 +1,6 @@
+:root { --jpms-primary: #0d6efd; }
+body { background: #f4f7fb; }
+.table td, .table th { vertical-align: middle; }
+.card { border: 0; box-shadow: 0 .25rem .75rem rgba(24, 39, 75, .08); }
+.expired-row { background: #fff1f1; }
+.low-stock { color: #b42318; font-weight: 700; }

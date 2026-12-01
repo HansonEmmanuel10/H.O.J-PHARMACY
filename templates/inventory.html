@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Medicine Inventory{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Medicine Inventory</h1>
+  <a class="btn btn-primary" href="{{ url_for('inventory.add_medicine') }}">Add Medicine</a>
+</div>
+
+<div class="card p-3 mb-4">
+  <form class="row g-2" method="get">
+    <div class="col-md-5">
+      <input class="form-control" type="search" name="q" value="{{ query }}" placeholder="Search name or code">
+    </div>
+    <div class="col-md-4">
+      <select class="form-select" name="category">
+        <option value="">All categories</option>
+        {% for category in categories %}
+          <option value="{{ category }}" {{ 'selected' if category == selected_category else '' }}>{{ category }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3 d-grid">
+      <button class="btn btn-outline-primary" type="submit">Search / Filter</button>
+    </div>
+  </form>
+</div>
+
+<div class="card overflow-hidden">
+  <div class="table-responsive">
+    <table class="table table-hover mb-0">
+      <thead class="table-light"><tr><th>Code</th><th>Name</th><th>Category</th><th>Usable Stock</th><th>Status</th><th></th></tr></thead>
+      <tbody>
+        {% for medicine in medicines %}
+          {% set stock = namespace(value=0) %}
+          {% for batch in medicine.batches if batch.expiry_date >= today %}{% set stock.value = stock.value + batch.quantity %}{% endfor %}
+          <tr>
+            <td><strong>{{ medicine.code }}</strong></td>
+            <td>{{ medicine.name }}</td>
+            <td>{{ medicine.category }}</td>
+            <td class="{{ 'low-stock' if stock.value <= medicine.minimum_stock_threshold else '' }}">{{ stock.value }}</td>
+            <td>{% if stock.value <= medicine.minimum_stock_threshold %}<span class="badge text-bg-warning">Low stock</span>{% else %}<span class="badge text-bg-success">Normal</span>{% endif %}</td>
+            <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{{ url_for('inventory.view_medicine', medicine_id=medicine.id) }}">View</a></td>
+          </tr>
+        {% else %}
+          <tr><td colspan="6" class="text-center text-muted py-4">No medicines found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
